@@ -1,12 +1,15 @@
 package Logica;
 
+import java.io.Serializable;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
-public abstract class Reporte {
+public abstract class Reporte implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     protected String titulo;
     protected LocalDateTime fechaGeneracion;
     protected LocalDate fechaInicio;
@@ -51,14 +54,12 @@ public abstract class Reporte {
         }
         sb.append(separador).append("\n\n");
 
-        // Encabezados
         for (int i = 0; i < columnas.length; i++) {
             sb.append(String.format("%-20s", columnas[i]));
         }
         sb.append("\n");
         sb.append("--------------------------------------------------------------------------------\n");
 
-        // Filas
         if (datos.isEmpty()) {
             sb.append("No se encontraron registros para los criterios seleccionados.\n");
         } else {

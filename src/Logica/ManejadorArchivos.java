@@ -3,8 +3,11 @@ package Logica;
 import java.awt.Component;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.format.DateTimeFormatter;
@@ -25,7 +28,6 @@ public class ManejadorArchivos {
              OutputStreamWriter osw = new OutputStreamWriter(fos, StandardCharsets.UTF_8);
              BufferedWriter bw = new BufferedWriter(osw)) {
 
-            // Marca BOM UTF-8 para que Microsoft Excel reconozca tildes y la letra ñ
             bw.write('\uFEFF');
 
             bw.write(escaparCSV(reporte.getTitulo()));
@@ -34,7 +36,6 @@ public class ManejadorArchivos {
             bw.newLine();
             bw.newLine();
 
-            // Encabezados
             String[] columnas = reporte.getColumnas();
             for (int i = 0; i < columnas.length; i++) {
                 bw.write(escaparCSV(columnas[i]));
@@ -44,7 +45,6 @@ public class ManejadorArchivos {
             }
             bw.newLine();
 
-            // Filas
             for (String[] fila : reporte.getDatos()) {
                 for (int i = 0; i < fila.length; i++) {
                     bw.write(escaparCSV(fila[i]));
@@ -73,9 +73,31 @@ public class ManejadorArchivos {
         }
     }
 
+    public static void exportarBIN(Reporte reporte, File archivo) throws IOException {
+        if (reporte == null || archivo == null) {
+            throw new IllegalArgumentException("El reporte y el archivo de destino son obligatorios.");
+        }
+
+        try (FileOutputStream fos = new FileOutputStream(archivo);
+             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+            oos.writeObject(reporte);
+        }
+    }
+
+    public static Reporte leerBIN(File archivo) throws IOException, ClassNotFoundException {
+        if (archivo == null) {
+            throw new IllegalArgumentException("El archivo de origen es obligatorio.");
+        }
+
+        try (FileInputStream fis = new FileInputStream(archivo);
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+            return (Reporte) ois.readObject();
+        }
+    }
+
     public static File seleccionarYExportar(Component padre, Reporte reporte, String formato) throws IOException {
         String ext = formato.trim().toLowerCase();
-        if (!ext.equals("csv") && !ext.equals("txt")) {
+        if (!ext.equals("csv") && !ext.equals("txt") && !ext.equals("bin")) {
             throw new IllegalArgumentException("Formato no soportado: " + formato);
         }
 
@@ -89,8 +111,10 @@ public class ManejadorArchivos {
 
         if (ext.equals("csv")) {
             chooser.setFileFilter(new FileNameExtensionFilter("Archivo CSV compatible con Excel (*.csv)", "csv"));
-        } else {
+        } else if (ext.equals("txt")) {
             chooser.setFileFilter(new FileNameExtensionFilter("Archivo de texto (*.txt)", "txt"));
+        } else {
+            chooser.setFileFilter(new FileNameExtensionFilter("Archivo binario de datos (*.bin)", "bin"));
         }
 
         int opcion = chooser.showSaveDialog(padre);
@@ -105,8 +129,10 @@ public class ManejadorArchivos {
 
         if (ext.equals("csv")) {
             exportarCSV(reporte, destino);
-        } else {
+        } else if (ext.equals("txt")) {
             exportarTXT(reporte, destino);
+        } else {
+            exportarBIN(reporte, destino);
         }
         return destino;
     }
