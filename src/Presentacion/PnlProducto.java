@@ -1,5 +1,7 @@
 package Presentacion;
 
-public class PnlProducto {
+import javax.swing.JPanel;
+
+public class PnlProducto extends JPanel {
 
 }

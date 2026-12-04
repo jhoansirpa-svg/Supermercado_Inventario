@@ -1,5 +1,7 @@
 package Presentacion;
 
-public class PnlMovimiento {
+import javax.swing.JPanel;
+
+public class PnlMovimiento extends JPanel {
 
 }

@@ -1,5 +1,7 @@
 package Presentacion;
 
-public class PnlReportes {
+import javax.swing.JPanel;
+
+public class PnlReportes extends JPanel{
 
 }
