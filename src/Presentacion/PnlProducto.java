@@ -1,6 +1,11 @@
 package Presentacion;
 
-import java.awt.EventQueue;
+<<<< presentacion2
+import javax.swing.JPanel;
+
+public class PnlProducto extends JPanel {
+====
+>>>> main
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
