@@ -1,5 +1,6 @@
 package Presentacion;
 
-public class PnlProveedor {
+public class PnlProveedor 
+{
 
 }

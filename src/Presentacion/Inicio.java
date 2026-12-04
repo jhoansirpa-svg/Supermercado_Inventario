@@ -4,10 +4,13 @@ import java.sql.SQLException;
 import Logica.Categoria;
 import Logica.Proveedor;
 
-public class Inicio {
+public class Inicio 
+{
 
-    public static void main(String[] args) {
-        try {
+    public static void main(String[] args) 
+    {
+        try 
+        {
             // Ya están guardados en MySQL; coméntalos para solo listar
             // Categoria c = new Categoria("Abarrotes", "Arroz, fideos, aceite");
             // c.registrar();
@@ -15,17 +18,23 @@ public class Inicio {
             // p.registrar();
 
             System.out.println("=== CATEGORÍAS ===");
-            for (Categoria cat : Categoria.listarTodas()) {
+            for (Categoria cat : Categoria.listarTodas()) 
+            {
                 System.out.println(cat.mostrar());
             }
 
             System.out.println("=== PROVEEDORES ===");
-            for (Proveedor prov : Proveedor.listarTodos()) {
+            for (Proveedor prov : Proveedor.listarTodos()) 
+            {
                 System.out.println(prov.mostrar());
             }
-        } catch (SQLException e) {
+        } 
+        catch (SQLException e) 
+        {
             System.out.println("Error de base de datos: " + e.getMessage());
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e) 
+        {
             System.out.println("Error de validación: " + e.getMessage());
         }
     }
