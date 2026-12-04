@@ -6,6 +6,7 @@ import java.sql.SQLException; //Captura los errores
 import javax.swing.JOptionPane; // Muestra el cuadro de error
 import Datos.ConexionBD; //Conecta con datos
 
+<<<< presentacion2
 public class Inicio {
 	public static void main(String[] args) {
 		
@@ -21,3 +22,6 @@ public class Inicio {
 		EventQueue.invokeLater(() -> new FrmPrincipal().setVisible(true));
 	}
 }
+====
+
+>>>> main

@@ -59,6 +59,7 @@ public class FrmPrincipal extends JFrame {
 		jpcontenedor.add(new PnlMovimiento(), "movimiento");
 		jpcontenedor.add(new PnlReportes(), "reportes");
 
+<<<< presentacion2
 		
 		//BOTONES
 		JButton btnCategoria = new JButton("CATEGORIA");
@@ -123,3 +124,6 @@ public class FrmPrincipal extends JFrame {
 		jpSalida.add(btnCerrar);
 	}
 }
+====
+
+>>>> main

@@ -1,5 +1,6 @@
 package Presentacion;
 
+<<<< presentacion2
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
@@ -8,6 +9,9 @@ import java.awt.event.ActionListener;
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
+====
+
+>>>> main
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
